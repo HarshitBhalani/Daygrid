@@ -2,6 +2,7 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 import { usePlannerStore } from '../../store/usePlannerStore';
 import { formatCountdown, parseISODate, MONTH_SHORT } from '../../utils/date';
 import { SkyHeroCard } from './SkyHeroCard';
+import { DailyQuoteCard } from './DailyQuoteCard';
 import { HabitsCard } from './HabitsCard';
 import { Top3Card } from './Top3Card';
 import { BodyMindCard } from './BodyMindCard';
@@ -112,6 +113,9 @@ export function TodayTab({ onOpenOnboarding }: TodayTabProps) {
               </p>
             </div>
           </div>
+
+          {/* Daily motivational quote (365 unique quotes) */}
+          <DailyQuoteCard />
 
           {/* Coming up dates preview */}
           <div className="rounded-3xl border border-white/[0.07] bg-[#161816] p-5">
