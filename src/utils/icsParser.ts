@@ -109,14 +109,14 @@ function escapeICSText(raw: string): string {
 }
 
 /**
- * Generates a real .ics file from Focus 2027 time blocks so users can
+ * Generates a real .ics file from Daygrid time blocks so users can
  * open/import them straight into Google Calendar, Apple Calendar, or Outlook.
  */
 export function exportBlocksToICS(blocks: TimeBlock[]): void {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Focus 2027//Planner//EN',
+    'PRODID:-//Daygrid//Planner//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
   ];
@@ -125,7 +125,7 @@ export function exportBlocksToICS(blocks: TimeBlock[]): void {
     const start = formatICSDateTime(b.date, b.startHour);
     const end = formatICSDateTime(b.date, b.startHour + b.duration);
     lines.push('BEGIN:VEVENT');
-    lines.push(`UID:${b.id}@focus2027.local`);
+    lines.push(`UID:${b.id}@daygrid.local`);
     lines.push(`DTSTART:${start}`);
     lines.push(`DTEND:${end}`);
     lines.push(`SUMMARY:${escapeICSText(b.title)}`);
@@ -149,7 +149,7 @@ export function exportBlocksToICS(blocks: TimeBlock[]): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `focus-2027-calendar-${new Date().toISOString().slice(0, 10)}.ics`;
+  a.download = `daygrid-calendar-${new Date().toISOString().slice(0, 10)}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

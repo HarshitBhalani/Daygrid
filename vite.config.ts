@@ -11,10 +11,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'pwa-icon.svg'],
       manifest: {
-        name: 'Focus 2027 — Your Year on One Page',
-        short_name: 'Focus 2027',
+        name: 'Daygrid — Your Year on One Page',
+        short_name: 'Daygrid',
         description:
-          'A calm, mobile-first 2027 planner for daily habits, weekly blocks, goals, and your year on one page.',
+          'A calm, privacy-first planner PWA for daily habits, 24h weekly blocks, goals, 365 quotes, and a blooming consistency tree.',
         theme_color: '#0e100e',
         background_color: '#0e100e',
         display: 'standalone',

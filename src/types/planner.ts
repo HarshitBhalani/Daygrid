@@ -179,7 +179,7 @@ export interface PlannerData {
   letter: {
     body: string;
     sealed: boolean;
-    unlockDate: string; // 2027-12-31
+    unlockDate: string; // YYYY-12-31
   };
   monthPlans: Record<number, MonthPlanItem[]>; // 0..11
   importantDates: ImportantDate[];

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Trash2, Search, Plus, Check, ChevronDown } from 'lucide-react';
 import type { Goal, GoalArtKind } from '../../types/planner';
+import { CURRENT_YEAR } from '../../utils/date';
 import { usePlannerStore } from '../../store/usePlannerStore';
 
 interface GoalModalProps {
@@ -121,7 +122,7 @@ export function GoalModal({
       {
         title: title.trim(),
         area: finalArea,
-        doneDefinition: doneDefinition.trim() || 'Completed in 2027',
+        doneDefinition: doneDefinition.trim() || `Completed in ${CURRENT_YEAR}`,
         nextStep: nextStep.trim() || 'Take the first small step',
         quarter,
         progress,

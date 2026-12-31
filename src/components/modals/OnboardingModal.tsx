@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Sparkles } from 'lucide-react';
+import { CURRENT_YEAR } from '../../utils/date';
 import { usePlannerStore } from '../../store/usePlannerStore';
 
 interface OnboardingModalProps {
@@ -83,7 +84,7 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-[#b5bbb5]">
-                  One word for 2027
+                  One word for {CURRENT_YEAR}
                 </label>
                 <input
                   type="text"
@@ -96,7 +97,7 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-[#b5bbb5]">
-                  One thing that would make 2027 great
+                  One thing that would make {CURRENT_YEAR} great
                 </label>
                 <input
                   type="text"

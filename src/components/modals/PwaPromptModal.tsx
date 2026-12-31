@@ -123,7 +123,7 @@ export function PwaPromptModal({ tourOpen }: PwaPromptModalProps) {
                 </div>
                 <div>
                   <h2 className="text-base font-extrabold text-white">
-                    Make Focus 2027 feel native
+                    Make Daygrid feel native
                   </h2>
                   <p className="text-xs text-[#9aa09a]">
                     Quick optional setup — zero spam

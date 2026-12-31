@@ -11,6 +11,7 @@ import {
   Palette,
 } from 'lucide-react';
 import type { TabId } from '../../types/planner';
+import { CURRENT_YEAR } from '../../utils/date';
 import { usePlannerStore } from '../../store/usePlannerStore';
 
 interface AppTourModalProps {
@@ -46,7 +47,7 @@ const TOUR_STEPS: TourStep[] = [
     tab: 'vision',
     badge: 'Vision · 3 of 5',
     title: 'Goals, Globe, Jars & Letter',
-    body: 'Create illustrated goal posters, pick Manifesting 2027 words (feeds Today), spin the real 3D World Globe to pin places, fill savings jars, and seal a letter until 31 Dec 2027.',
+    body: `Create illustrated goal posters, pick Manifesting ${CURRENT_YEAR} words (feeds Today), spin the real 3D World Globe to pin places, fill savings jars, and seal a letter until 31 Dec ${CURRENT_YEAR}.`,
     icon: Sparkles,
   },
   {
@@ -181,7 +182,7 @@ export function AppTourModal({
                   onClick={() => handleFinish(true)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-6 py-2.5 text-xs font-bold text-[var(--accent-text)] transition hover:brightness-110 active:scale-95"
                 >
-                  Set up my 2027 <ArrowRight className="h-3.5 w-3.5" />
+                  Set up my {CURRENT_YEAR} <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>

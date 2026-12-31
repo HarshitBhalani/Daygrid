@@ -28,9 +28,9 @@ export function Header({ onOpenThemes, onOpenSettings, onOpenTour }: HeaderProps
 
   const title = data.profile.name
     ? `${data.profile.name}'s ${CURRENT_YEAR}`
-    : `Focus ${CURRENT_YEAR}`;
+    : 'Daygrid';
   const subtitle = data.profile.yearWord
-    ? `Word: ${data.profile.yearWord}`
+    ? `${CURRENT_YEAR} · Word: ${data.profile.yearWord}`
     : `Your ${CURRENT_YEAR} on one page`;
 
   const handleInstall = async () => {

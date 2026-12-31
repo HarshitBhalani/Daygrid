@@ -54,7 +54,7 @@ export function TodayTab({ onOpenOnboarding }: TodayTabProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/30 bg-[#161816] px-4 py-3.5">
           <div>
             <p className="text-sm font-semibold text-white">
-              Make Focus 2027 yours
+              Make Daygrid yours
             </p>
             <p className="text-xs text-[#8f958f]">
               Set your name, word for the year, and first goal. Everything stays on your device.

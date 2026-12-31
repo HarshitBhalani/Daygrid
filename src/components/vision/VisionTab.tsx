@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import type { Goal } from '../../types/planner';
+import { CURRENT_YEAR } from '../../utils/date';
 import { usePlannerStore } from '../../store/usePlannerStore';
 import { GoalArtSVG } from './GoalArtSVG';
 import { GoalModal } from './GoalModal';
@@ -100,7 +101,7 @@ export function VisionTab() {
             className="flex h-48 flex-col items-center justify-center gap-2 rounded-[26px] border border-dashed border-white/15 bg-[#161816] text-[#9ea49e] transition hover:border-[var(--accent)]/60 hover:text-white md:col-span-2"
           >
             <Plus className="h-6 w-6 text-[var(--accent)]" />
-            <span className="text-sm font-semibold">Create your first 2027 goal poster</span>
+            <span className="text-sm font-semibold">Create your first {CURRENT_YEAR} goal poster</span>
           </button>
         )}
       </div>

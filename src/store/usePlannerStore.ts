@@ -20,7 +20,7 @@ import type {
 import { applyThemeToRoot, THEME_MAP } from '../data/themes';
 import { createEmptyPlannerData } from '../data/defaultYear';
 import { getSafeCategories } from '../utils/week';
-import { getDefault2027Date, parseISODate, addDays } from '../utils/date';
+import { CURRENT_YEAR, getDefault2027Date, parseISODate, addDays } from '../utils/date';
 import { playChime, triggerBrowserNotification } from '../utils/audio';
 
 function emptyDayEntry(date: string): DayEntry {
@@ -245,7 +245,7 @@ export const usePlannerStore = create<PlannerStore>()(
           set({ notificationsEnabled: true });
           playChime('notification', get().soundEnabled);
           triggerBrowserNotification(
-            'Focus 2027 reminders ready',
+            'Daygrid reminders ready',
             'You will receive calm nudges for habits and closing the day.'
           );
           get().notify({
@@ -295,7 +295,7 @@ export const usePlannerStore = create<PlannerStore>()(
                 id: makeId('g'),
                 title: cleanGoal,
                 area: current.profile.lifeAreas[0] || 'Work',
-                doneDefinition: 'Completed and celebrated in 2027',
+                doneDefinition: `Completed and celebrated in ${CURRENT_YEAR}`,
                 nextStep: 'Break into one small step for this week',
                 quarter: 1 as const,
                 progress: 0,
@@ -347,7 +347,7 @@ export const usePlannerStore = create<PlannerStore>()(
 
         get().notify(
           {
-            title: cleanName ? `Welcome to 2027, ${cleanName}!` : 'Welcome to 2027!',
+            title: cleanName ? `Welcome to ${CURRENT_YEAR}, ${cleanName}!` : `Welcome to ${CURRENT_YEAR}!`,
             message: `Your word is ${cleanWord}. Everything saves privately on your device.`,
             kind: 'milestone',
           },
@@ -372,7 +372,7 @@ export const usePlannerStore = create<PlannerStore>()(
                 ...state.data.profile,
                 name: payload.name.trim(),
                 yearWord: payload.yearWord.trim() || 'FOCUS',
-                yearLine: payload.yearLine.trim() || '2027 is my year',
+                yearLine: payload.yearLine.trim() || `${CURRENT_YEAR} is my year`,
                 lifeAreas: payload.lifeAreas.length
                   ? payload.lifeAreas
                   : state.data.profile.lifeAreas,
@@ -437,7 +437,7 @@ export const usePlannerStore = create<PlannerStore>()(
         get().notify(
           {
             title: 'Planner cleared',
-            message: 'Started fresh with an empty 2027 slate.',
+            message: `Started fresh with an empty ${CURRENT_YEAR} slate.`,
             kind: 'reminder',
           },
           'notification'
@@ -1141,7 +1141,7 @@ export const usePlannerStore = create<PlannerStore>()(
           get().notify(
             {
               title: 'Letter sealed',
-              message: 'Locked safely until 31 December 2027.',
+              message: `Locked safely until 31 December ${CURRENT_YEAR}.`,
               kind: 'sunrise',
             },
             'sunrise'

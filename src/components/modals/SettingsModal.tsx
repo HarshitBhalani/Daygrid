@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Bell,
 } from 'lucide-react';
+import { CURRENT_YEAR } from '../../utils/date';
 import { usePlannerStore } from '../../store/usePlannerStore';
 import {
   AI_SETUP_PROMPT,
@@ -191,7 +192,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs text-[#9ea49e]">
-                    Word for 2027
+                    Word for {CURRENT_YEAR}
                   </label>
                   <input
                     type="text"

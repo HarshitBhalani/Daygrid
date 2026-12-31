@@ -1,16 +1,15 @@
-# Focus 2027 — Your 2027 on One Page
+# Daygrid — Your Year on One Page
 
-A calm, privacy-first, mobile-responsive **2027 Planner PWA** built with React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, and Zustand.
+A calm, privacy-first, mobile-responsive **Evergreen Planner PWA** built with React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Zustand, and `d3-geo`.
 
-Every visitor starts with a **100% clean, private planner** saved locally on their own device (`localStorage`) — no accounts, no tracking, no pre-filled dummy data.
+Every visitor starts with a **100% clean, private planner** saved locally on their own device (`localStorage`) — no accounts, no tracking, no pre-filled dummy data. Automatically rolls into every new year (including leap years).
 
 ## Features
-- **Today (3 min/day):** Live sky hero, daily habits with cues, streak tracking & 7-day matrix, Top 3 priorities (`Pull from goals`), Water / Sleep / Training / Reading trackers, and `Close the day` sunrise ritual.
-- **Week (10 min/Sunday):** Time-block calendar with category totals (`Work`, `Health`, `People`, `Life`, `Meeting`), drag & drop / mobile touch hold-to-move, `Undo`, `Copy last week`, and read-only `.ics` calendar import.
-- **Vision:** Illustrated SVG goal posters, scrolling Manifesting 2027 word marquee, interactive World Map (`Places`), animated fill-up Money Jars, and a sealed Letter to yourself (unlocks 31 Dec 2027).
-- **Year (20 min/month):** 12-month planning grid, Dates that matter (optional one-tap India 2027 holidays, tax dates & long weekends), quarterly Roadmap, `27 things` checklist, Life Check sliders, and Monthly Check-in.
-- **10 Sky Themes:** Instant live switching across Lime, Golden hour, Velvet, Terracotta, Porcelain, Midnight, Emerald, Amethyst, Rosewood, and Ink.
-- **PWA + Selective Sound:** Installable on mobile & desktop (`Add to Home Screen`), offline-ready service worker, and calm Web Audio chimes triggered only on meaningful events (all habits done, hydration target, day close, reminders).
+- **Today (3 min/day):** Dynamic monthly sky hero, live `H:MM:SS` clock, **365 unique daily motivational quotes**, daily habits with cues, streak matrix, Top 3 priorities (`Pull from goals`), customizable Water / Sleep (`0–24h`) / Training (minutes + notes) / Reading (exact pages), and `Close the day` sunrise ritual.
+- **Week (10 min/Sunday):** Full 24h scrollable calendar auto-centered on the current live hour, custom add/delete categories with color swatches, optional links & notes with block preview, drag & drop (including mobile long-press), `Undo`, `Copy last week`, and two-way `.ics` import/export for Google, Apple & Outlook.
+- **Vision:** Illustrated SVG goal posters with searchable inline-create Life Areas, scrolling Manifesting word marquee, real interactive **3D World Globe + Flat Map** (`world-atlas` + `d3-geo` with country hover tooltips), animated Money Jars, and a sealed Letter to yourself.
+- **Year (20 min/month):** 12 unique seasonal month cards, a **procedural botanical Consistency Tree** that grows from seed to full bloom across the year alongside a GitHub-style heatmap & milestone badges, Dates that matter, Roadmap + `My look back` + Monthly check-in, Life Check sliders, and customizable Rhythm shortcuts.
+- **Power-User UX:** `Ctrl/Cmd + K` Command Palette + browser-safe `Alt` 2-second sequential chord shortcuts, 10 sky themes (plus Auto monthly wallpaper), 600ms delayed header tooltips, selective Web Audio chimes, and a calm PWA install/reminder modal.
 - **Backup & Restore:** Export/import via `F27_` backup code or `.json` file.
 
 ## Local Development

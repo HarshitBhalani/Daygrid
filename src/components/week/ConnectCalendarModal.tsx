@@ -119,10 +119,10 @@ export function ConnectCalendarModal({
             />
 
             <div className="space-y-3">
-              {/* Import into Focus 2027 */}
+              {/* Import into Daygrid */}
               <div className="rounded-2xl border border-white/10 bg-[#1c1f1c] p-4">
                 <p className="text-sm font-bold text-white">
-                  1. Import into Focus 2027
+                  1. Import into Daygrid
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-[#9ea49e]">
                   Brings a read-only copy of your events onto the Week grid.
