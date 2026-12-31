@@ -12,17 +12,5 @@ Every visitor starts with a **100% clean, private planner** saved locally on the
 - **Power-User UX:** `Ctrl/Cmd + K` Command Palette + browser-safe `Alt` 2-second sequential chord shortcuts, 10 sky themes (plus Auto monthly wallpaper), 600ms delayed header tooltips, selective Web Audio chimes, and a calm PWA install/reminder modal.
 - **Backup & Restore:** Export/import via `F27_` backup code or `.json` file.
 
-## Local Development
-```bash
-npm install
-npm run dev
-```
-
-## Production Build
-```bash
-npm run build
-npm run preview
-```
-
 ## Deploy
-Ready for one-click deploy on **Vercel** (`vercel.json` included) or **Netlify** (build command: `npm run build`, output directory: `dist`).
+Ready for one-click deploy on **Vercel** (`vercel.json` included) or **Netlify** (`dist`).
