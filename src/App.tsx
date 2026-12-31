@@ -6,7 +6,7 @@ import { toISODate } from './utils/date';
 import { Header } from './components/layout/Header';
 import { TabBar } from './components/layout/TabBar';
 import { NotificationToast } from './components/layout/NotificationToast';
-import { ShortcutHintBar } from './components/layout/ShortcutHintBar';
+import { ShortcutHintBar, type ArmedChord } from './components/layout/ShortcutHintBar';
 import { TodayTab } from './components/today/TodayTab';
 import { WeekTab } from './components/week/WeekTab';
 import { VisionTab } from './components/vision/VisionTab';
@@ -45,77 +45,132 @@ export function App() {
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [showShortcutHint, setShowShortcutHint] = useState(false);
-  const hintTimerRef = useRef<number | null>(null);
+  const [armedChord, setArmedChord] = useState<ArmedChord>(null);
+  const [chordSeq, setChordSeq] = useState(0);
+  const chordTimerRef = useRef<number | null>(null);
+  const chordRef = useRef<ArmedChord>(null);
 
-  const flashShortcutHint = () => {
-    setShowShortcutHint(true);
-    if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
-    hintTimerRef.current = window.setTimeout(() => {
-      setShowShortcutHint(false);
-    }, 2500);
+  const clearChord = () => {
+    if (chordTimerRef.current) {
+      window.clearTimeout(chordTimerRef.current);
+      chordTimerRef.current = null;
+    }
+    chordRef.current = null;
+    setArmedChord(null);
   };
 
-  // Global keyboard shortcuts + Ctrl/Cmd hint bar
+  const armChord = (next: Exclude<ArmedChord, null>) => {
+    if (chordTimerRef.current) window.clearTimeout(chordTimerRef.current);
+    chordRef.current = next;
+    setArmedChord(next);
+    setChordSeq((n) => n + 1);
+    chordTimerRef.current = window.setTimeout(() => {
+      chordRef.current = null;
+      setArmedChord(null);
+    }, 2000);
+  };
+
+  // Global keyboard shortcuts + VS Code-style 2s sequential chord waiting
   useEffect(() => {
+    const runAltAction = (key: string): boolean => {
+      if (key === 't') {
+        setSelectedDate(toISODate(new Date()));
+        setActiveTab('today');
+        return true;
+      }
+      if (key === 'm') {
+        toggleSound();
+        return true;
+      }
+      if (key === 's') {
+        setThemesOpen((v) => !v);
+        return true;
+      }
+      if (key === ',') {
+        setSettingsOpen(true);
+        return true;
+      }
+      if (key === 'z' && activeTab === 'week') {
+        undoLastBlockChange();
+        return true;
+      }
+      return false;
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       const mod = e.ctrlKey || e.metaKey;
       const key = e.key.toLowerCase();
 
-      // Show sleek shortcut hint bar for 2.5s on clean Alt/Ctrl/Cmd tap
-      if (e.key === 'Control' || e.key === 'Meta' || e.key === 'Alt') {
-        if (!e.repeat && !paletteOpen) flashShortcutHint();
-        return;
+      // 1) If a chord is ALREADY waiting for its 2nd key (sequential press!)
+      if (chordRef.current && !isTypingInField(e.target)) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          clearChord();
+          return;
+        }
+        // Ignore pure modifier repeat while waiting
+        if (e.key === 'Control' || e.key === 'Meta' || e.key === 'Alt' || e.key === 'Shift') {
+          return;
+        }
+        const waiting = chordRef.current;
+        clearChord();
+        if (waiting === 'alt' && runAltAction(key)) {
+          e.preventDefault();
+          return;
+        }
+        if (waiting === 'mod' && key === 'k') {
+          e.preventDefault();
+          setPaletteOpen((v) => !v);
+          return;
+        }
+        // Otherwise let normal key handling continue (e.g. Ctrl+C/V/R or single keys)
       }
 
-      // Ctrl/Cmd + K -> Command Palette (standard app shortcut, zero tab/window conflict)
+      // 2) Direct simultaneous Ctrl/Cmd + K -> Command Palette
       if (mod && !e.shiftKey && !e.altKey && key === 'k') {
         e.preventDefault();
-        setShowShortcutHint(false);
+        clearChord();
         setPaletteOpen((v) => !v);
         return;
       }
 
-      // Browser-safe Alt combos (never hijack Chrome tabs, profile, or settings)
-      if (e.altKey && !mod) {
-        if (key === 't') {
+      // 3) Direct simultaneous Alt combos
+      if (e.altKey && !mod && e.key !== 'Alt') {
+        if (runAltAction(key)) {
           e.preventDefault();
-          setSelectedDate(toISODate(new Date()));
-          setActiveTab('today');
-          return;
-        }
-        if (key === 'm') {
-          e.preventDefault();
-          toggleSound();
-          return;
-        }
-        if (key === 's') {
-          e.preventDefault();
-          setThemesOpen((v) => !v);
-          return;
-        }
-        if (e.key === ',') {
-          e.preventDefault();
-          setSettingsOpen(true);
-          return;
-        }
-        if (key === 'z' && activeTab === 'week') {
-          e.preventDefault();
-          undoLastBlockChange();
+          clearChord();
           return;
         }
       }
 
-      // Skip single-key shortcuts when typing inside inputs/textareas
+      // 4) Skip leader arming & single keys while typing in inputs/textareas
       if (isTypingInField(e.target)) return;
+
+      // 5) Arm 2-second chord window when Alt or Ctrl/Cmd is pressed as leader key
+      if (!e.repeat && !paletteOpen) {
+        if (e.key === 'Alt' && !mod) {
+          armChord('alt');
+          return;
+        }
+        if ((e.key === 'Control' || e.key === 'Meta') && !e.altKey) {
+          armChord('mod');
+          return;
+        }
+      }
+
+      // Cancel chord if another browser combo (e.g. Ctrl+C/V/R) is pressed
+      if (mod && e.key !== 'Control' && e.key !== 'Meta') {
+        clearChord();
+        return;
+      }
 
       // Escape closes overlays
       if (e.key === 'Escape') {
+        clearChord();
         setPaletteOpen(false);
         setThemesOpen(false);
         setSettingsOpen(false);
         setOnboardingOpen(false);
-        setShowShortcutHint(false);
         return;
       }
 
@@ -137,7 +192,7 @@ export function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
+      if (chordTimerRef.current) window.clearTimeout(chordTimerRef.current);
     };
   }, [activeTab, paletteOpen, setActiveTab, setSelectedDate, toggleSound, undoLastBlockChange]);
 
@@ -214,7 +269,7 @@ export function App() {
         onOpenTour={() => setTourOpen(true)}
         onOpenOnboarding={() => setOnboardingOpen(true)}
       />
-      <ShortcutHintBar visible={showShortcutHint && !paletteOpen} />
+      <ShortcutHintBar chord={armedChord} chordSeq={chordSeq} />
       <NotificationToast />
     </div>
   );
