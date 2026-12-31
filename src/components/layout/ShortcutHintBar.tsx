@@ -11,8 +11,11 @@ const HINTS: { keys: string; label: string }[] = [
   { keys: 'V', label: 'Vision' },
   { keys: 'Y', label: 'Year' },
   { keys: 'N', label: 'New' },
-  { keys: 'Ctrl+,', label: 'Settings' },
-  { keys: 'Ctrl+Z', label: 'Undo' },
+  { keys: 'Alt+T', label: 'Real today' },
+  { keys: 'Alt+S', label: 'Sky' },
+  { keys: 'Alt+M', label: 'Chimes' },
+  { keys: 'Alt+,', label: 'Settings' },
+  { keys: 'Alt+Z', label: 'Undo' },
 ];
 
 /**

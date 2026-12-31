@@ -62,30 +62,22 @@ export function App() {
       const mod = e.ctrlKey || e.metaKey;
       const key = e.key.toLowerCase();
 
-      // Show sleek shortcut hint bar for 2.5s on clean Ctrl/Cmd tap
-      if (e.key === 'Control' || e.key === 'Meta') {
+      // Show sleek shortcut hint bar for 2.5s on clean Alt/Ctrl/Cmd tap
+      if (e.key === 'Control' || e.key === 'Meta' || e.key === 'Alt') {
         if (!e.repeat && !paletteOpen) flashShortcutHint();
         return;
       }
 
-      // Ctrl/Cmd + K -> Command Palette (works anytime)
-      if (mod && key === 'k') {
+      // Ctrl/Cmd + K -> Command Palette (standard app shortcut, zero tab/window conflict)
+      if (mod && !e.shiftKey && !e.altKey && key === 'k') {
         e.preventDefault();
         setShowShortcutHint(false);
         setPaletteOpen((v) => !v);
         return;
       }
 
-      // Ctrl/Cmd + , -> Settings
-      if (mod && e.key === ',') {
-        e.preventDefault();
-        setShowShortcutHint(false);
-        setSettingsOpen(true);
-        return;
-      }
-
-      // Ctrl/Cmd + Shift combos
-      if (mod && e.shiftKey) {
+      // Browser-safe Alt combos (never hijack Chrome tabs, profile, or settings)
+      if (e.altKey && !mod) {
         if (key === 't') {
           e.preventDefault();
           setSelectedDate(toISODate(new Date()));
@@ -97,22 +89,25 @@ export function App() {
           toggleSound();
           return;
         }
-        if (key === 'l') {
+        if (key === 's') {
           e.preventDefault();
           setThemesOpen((v) => !v);
+          return;
+        }
+        if (e.key === ',') {
+          e.preventDefault();
+          setSettingsOpen(true);
+          return;
+        }
+        if (key === 'z' && activeTab === 'week') {
+          e.preventDefault();
+          undoLastBlockChange();
           return;
         }
       }
 
       // Skip single-key shortcuts when typing inside inputs/textareas
       if (isTypingInField(e.target)) return;
-
-      // Ctrl/Cmd + Z -> Undo block move on Week tab
-      if (mod && key === 'z' && activeTab === 'week') {
-        e.preventDefault();
-        undoLastBlockChange();
-        return;
-      }
 
       // Escape closes overlays
       if (e.key === 'Escape') {
