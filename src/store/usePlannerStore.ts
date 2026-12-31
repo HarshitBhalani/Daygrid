@@ -55,12 +55,15 @@ interface PlannerStore {
   data: PlannerData;
   toast: PlannerNotification | null;
   pwaPromptEvent: Event | null;
+  onboardingModalOpen: boolean;
   blockHistory: TimeBlock[][];
 
   // Derived helpers
   getDayEntry: (date: string) => DayEntry;
   getHabitStreak: (anchorDate: string) => number;
   getTodayWord: (date: string) => string;
+  ensureReady: () => boolean;
+  setOnboardingModalOpen: (open: boolean) => void;
 
   // Navigation / global controls
   setActiveTab: (tab: TabId) => void;
@@ -169,7 +172,18 @@ export const usePlannerStore = create<PlannerStore>()(
       data: createEmptyPlannerData(''),
       toast: null,
       pwaPromptEvent: null,
+      onboardingModalOpen: false,
       blockHistory: [],
+
+      ensureReady: () => {
+        if (!get().data.onboardingDone) {
+          set({ onboardingModalOpen: true });
+          return false;
+        }
+        return true;
+      },
+
+      setOnboardingModalOpen: (open) => set({ onboardingModalOpen: open }),
 
       getDayEntry: (date: string) => get().data.days[date] ?? emptyDayEntry(date),
 
@@ -397,6 +411,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addLifeArea: (area) => {
+        if (!get().ensureReady()) return;
         const clean = area.trim();
         if (!clean) return;
         set((state) => {
@@ -445,6 +460,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       toggleHabit: (habitId) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         let justCompletedAll = false;
 
@@ -512,6 +528,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateHabitTitle: (habitId, title) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -523,6 +540,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateHabitCue: (habitId, cue) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -534,6 +552,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addHabit: (title, cue) => {
+        if (!get().ensureReady()) return;
         const clean = title.trim();
         if (!clean) return;
         set((state) => ({
@@ -552,6 +571,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteHabit: (habitId) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const cleanedDays: Record<string, DayEntry> = {};
           Object.entries(state.data.days).forEach(([k, d]) => {
@@ -571,6 +591,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addTopTask: (title, fromGoalId) => {
+        if (!get().ensureReady()) return;
         const clean = title.trim();
         if (!clean) return;
         const date = get().selectedDate;
@@ -597,6 +618,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       toggleTopTask: (taskId) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         let allThreeDone = false;
 
@@ -638,6 +660,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteTopTask: (taskId) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         set((state) => {
           const current = state.data;
@@ -658,6 +681,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       pullTopTasksFromGoals: () => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         let added = 0;
 
@@ -710,6 +734,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateWater: (delta) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         let hitTarget = false;
         set((state) => {
@@ -739,6 +764,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       setWater: (val) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         set((state) => {
           const current = state.data;
@@ -756,6 +782,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateSleep: (val) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         const safeSleep = Number.isFinite(val)
           ? Math.max(0, Math.min(24, Math.round(val * 2) / 2))
@@ -776,6 +803,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       toggleTraining: () => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         set((state) => {
           const current = state.data;
@@ -793,6 +821,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateTrainingDetails: (minutes, note) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         const clampedMin = Math.max(0, Math.min(600, Math.round(minutes || 0)));
         set((state) => {
@@ -816,6 +845,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updatePages: (val) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         const safeVal = Number.isFinite(val) ? Math.max(0, Math.min(999, Math.round(val))) : 0;
         set((state) => {
@@ -834,6 +864,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       closeDay: (mood, reflection) => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         set((state) => {
           const current = state.data;
@@ -864,6 +895,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       reopenDay: () => {
+        if (!get().ensureReady()) return;
         const date = get().selectedDate;
         set((state) => {
           const current = state.data;
@@ -879,6 +911,7 @@ export const usePlannerStore = create<PlannerStore>()(
 
       // --- Week tab actions ---
       addBlock: (block) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const prev = state.data.blocks;
           const next: TimeBlock = {
@@ -893,6 +926,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateBlock: (id, patch) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const prev = state.data.blocks;
           return {
@@ -906,6 +940,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteBlock: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const prev = state.data.blocks;
           return {
@@ -919,6 +954,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       copyLastWeek: (mondayIso) => {
+        if (!get().ensureReady()) return;
         let copied = 0;
         set((state) => {
           const prevMonday = addDays(mondayIso, -7);
@@ -953,6 +989,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       importBlocks: (blocks) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           blockHistory: [...state.blockHistory.slice(-14), state.data.blocks],
           data: { ...state.data, blocks: [...state.data.blocks, ...blocks] },
@@ -979,6 +1016,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addBlockCategory: (label, bg, text) => {
+        if (!get().ensureReady()) return;
         const clean = label.trim();
         if (!clean) return;
         set((state) => {
@@ -996,6 +1034,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteBlockCategory: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const current = getSafeCategories(state.data.blockCategories);
           if (current.length <= 1) return state;
@@ -1017,6 +1056,7 @@ export const usePlannerStore = create<PlannerStore>()(
 
       // --- Vision tab actions ---
       addGoal: (goal) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1026,6 +1066,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateGoal: (id, patch) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1035,6 +1076,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteGoal: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1044,6 +1086,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       toggleManifestWord: (word) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const exists = state.data.manifestWords.includes(word);
           const next = exists
@@ -1054,6 +1097,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addCustomManifestWord: (word) => {
+        if (!get().ensureReady()) return;
         const clean = word.trim();
         if (!clean) return;
         set((state) => {
@@ -1068,6 +1112,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addPlace: (place) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1077,6 +1122,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       togglePlaceStatus: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1090,6 +1136,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deletePlace: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1099,6 +1146,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addSavingsJar: (name, target, currency) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1111,6 +1159,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateSavingsJar: (id, delta) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1122,6 +1171,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteSavingsJar: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1131,6 +1181,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       saveLetter: (body, sealed) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1151,6 +1202,7 @@ export const usePlannerStore = create<PlannerStore>()(
 
       // --- Year tab actions ---
       addMonthPlan: (month, text) => {
+        if (!get().ensureReady()) return;
         const clean = text.trim();
         if (!clean) return;
         set((state) => {
@@ -1172,6 +1224,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       toggleMonthPlan: (month, planId) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const existing = state.data.monthPlans[month] ?? [];
           return {
@@ -1189,6 +1242,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteMonthPlan: (month, planId) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const existing = state.data.monthPlans[month] ?? [];
           return {
@@ -1204,6 +1258,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addImportantDate: (item) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1216,6 +1271,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateImportantDate: (id, patch) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1227,6 +1283,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteImportantDate: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1236,6 +1293,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       mergeImportantDates: (items, label) => {
+        if (!get().ensureReady()) return;
         let added = 0;
         set((state) => {
           const existingKeys = new Set(
@@ -1268,6 +1326,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       addThing27: (text) => {
+        if (!get().ensureReady()) return;
         const clean = text.trim();
         if (!clean) return;
         set((state) => {
@@ -1285,6 +1344,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       toggleThing27: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1296,6 +1356,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       deleteThing27: (id) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1305,6 +1366,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       setLifeRating: (area, rating) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: {
             ...state.data,
@@ -1317,6 +1379,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       saveMonthlyCheckin: (checkin, goalProgressMap) => {
+        if (!get().ensureReady()) return;
         set((state) => {
           const updatedGoals = state.data.goals.map((g) => {
             const nextProg = goalProgressMap[g.id];
@@ -1342,6 +1405,7 @@ export const usePlannerStore = create<PlannerStore>()(
       },
 
       updateRhythm: (items) => {
+        if (!get().ensureReady()) return;
         set((state) => ({
           data: { ...state.data, rhythm: items },
         }));

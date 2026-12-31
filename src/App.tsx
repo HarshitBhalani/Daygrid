@@ -34,6 +34,8 @@ export function App() {
   const themeId = usePlannerStore((s) => s.themeId);
   const tourDone = usePlannerStore((s) => s.tourDone);
   const onboardingDone = usePlannerStore((s) => s.data.onboardingDone);
+  const onboardingOpen = usePlannerStore((s) => s.onboardingModalOpen);
+  const setOnboardingOpen = usePlannerStore((s) => s.setOnboardingModalOpen);
   const setActiveTab = usePlannerStore((s) => s.setActiveTab);
   const setSelectedDate = usePlannerStore((s) => s.setSelectedDate);
   const toggleSound = usePlannerStore((s) => s.toggleSound);
@@ -42,7 +44,6 @@ export function App() {
 
   const [themesOpen, setThemesOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [armedChord, setArmedChord] = useState<ArmedChord>(null);
@@ -194,7 +195,7 @@ export function App() {
       window.removeEventListener('keydown', onKeyDown);
       if (chordTimerRef.current) window.clearTimeout(chordTimerRef.current);
     };
-  }, [activeTab, paletteOpen, setActiveTab, setSelectedDate, toggleSound, undoLastBlockChange]);
+  }, [activeTab, paletteOpen, setActiveTab, setSelectedDate, setOnboardingOpen, toggleSound, undoLastBlockChange]);
 
   // Show the quick tour automatically once for brand-new users
   useEffect(() => {

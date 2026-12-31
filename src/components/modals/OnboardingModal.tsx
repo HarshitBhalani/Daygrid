@@ -25,7 +25,8 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    startMyYear(name, word || 'FOCUS', firstGoal);
+    if (!word.trim()) return;
+    startMyYear(name, word.trim(), firstGoal);
     onClose();
   };
 
@@ -37,33 +38,34 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 40, opacity: 0 }}
+            initial={{ y: 24, opacity: 0, scale: 0.98 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 18, opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-t-3xl border border-white/10 bg-[#141614] p-6 shadow-2xl sm:rounded-3xl"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#141614] p-5 shadow-2xl sm:p-6"
           >
             <div className="mb-5 flex items-start justify-between gap-3">
-              <div>
-                <p className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <div className="min-w-0">
+                <p className="mb-1.5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                   <Sparkles className="h-3.5 w-3.5" /> Start fresh
                 </p>
                 <h2 className="font-display text-3xl font-black uppercase leading-none text-white">
                   Two answers and you are in
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-[#9ca29c]">
-                  Your plan stays privately on this device. You can change everything later.
+                  Complete this quick setup to unlock saving &amp; tracking. Everything stays private on this device.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#1d201d] text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#1d201d] text-white transition hover:bg-white/10"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -84,7 +86,7 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-[#b5bbb5]">
-                  One word for {CURRENT_YEAR}
+                  One word for {CURRENT_YEAR} <span className="text-[var(--accent)]">*</span>
                 </label>
                 <input
                   type="text"
@@ -92,6 +94,7 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
                   onChange={(e) => setWord(e.target.value)}
                   placeholder="e.g. RISE, FOCUS, BUILD"
                   required
+                  autoFocus
                   className="w-full rounded-xl border border-white/10 bg-[#1e211e] px-3.5 py-3 text-sm uppercase text-white placeholder-[#666c66] outline-none transition focus:border-[var(--accent)]"
                 />
               </div>
@@ -115,7 +118,7 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
                 onClick={onClose}
                 className="flex-1 rounded-full border border-white/10 bg-[#1e211e] py-3 text-sm font-semibold text-[#c0c5c0] transition hover:text-white"
               >
-                Cancel
+                Just browse
               </button>
               <button
                 type="submit"
